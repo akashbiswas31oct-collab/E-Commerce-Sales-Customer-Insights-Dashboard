@@ -1,91 +1,174 @@
-# E-Commerce Sales & Customer Insights Dashboard
+<div align="center">
 
-## 1. Project Overview
+# 🛒 E-Commerce Sales & Customer Insights Dashboard
 
-This project analyzes e-commerce sales and customer data to identify
-revenue trends, customer behavior, product performance, and refund patterns.
+### A Data Analytics Project Using Python, Pandas, Plotly & Streamlit
 
-The project uses Python for data cleaning and analysis and Streamlit for
-building an interactive dashboard.
+<p>
+  <img src="https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python">
+  <img src="https://img.shields.io/badge/Pandas-Data%20Analysis-150458?style=for-the-badge&logo=pandas">
+  <img src="https://img.shields.io/badge/Plotly-Visualization-3F4F75?style=for-the-badge&logo=plotly">
+  <img src="https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit">
+</p>
+
+<p>
+  <b>Interactive dashboard for analyzing e-commerce sales, customer behavior,
+  product performance and refund patterns.</b>
+</p>
+
+</div>
 
 ---
 
-## 2. Objectives
+## 📌 Project Overview
+
+The **E-Commerce Sales & Customer Insights Dashboard** is a data analytics project designed to transform raw e-commerce transaction data into meaningful business insights.
+
+The project combines order, customer, product, location and monthly data to analyze:
+
+- 💰 Sales performance
+- 👥 Customer behavior
+- 🛍️ Product performance
+- 📦 Refund patterns
+- 🌎 Regional performance
+- 📈 Monthly sales trends
+- 🔁 Repeat customer behavior
+- ⭐ High-value customer segments
+
+An interactive dashboard was developed using **Streamlit** and **Plotly** to allow users to explore the data through filters and visualizations.
+
+---
+
+# 🎯 Objectives
 
 The main objectives of this project are:
 
-- Analyze overall e-commerce sales performance.
-- Calculate important business KPIs.
-- Identify monthly sales trends.
-- Analyze customer purchasing behavior.
-- Identify repeat and high-value customers.
-- Analyze product and category performance.
-- Identify products with high refund rates.
-- Build an interactive business dashboard.
+<table>
+<tr>
+<td width="50%">
+
+### 📊 Sales Analysis
+
+- Analyze monthly revenue
+- Track order volume
+- Calculate Average Order Value
+- Identify revenue growth patterns
+
+</td>
+
+<td width="50%">
+
+### 👥 Customer Analysis
+
+- Identify repeat customers
+- Analyze customer revenue
+- Segment customers by value
+- Identify high-value customers
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+### 🛍️ Product Analysis
+
+- Identify top-performing products
+- Compare product categories
+- Analyze units sold
+- Identify underperforming products
+
+</td>
+
+<td>
+
+### 🔄 Refund Analysis
+
+- Calculate refund rate
+- Identify products with high refund rates
+- Analyze refund amounts
+- Identify potential problem products
+
+</td>
+</tr>
+</table>
 
 ---
 
-## 3. Dataset
+# 🗂️ Dataset
 
-The project uses five CSV files:
+The project uses five CSV files.
 
-### orders.csv
+| File | Description |
+|---|---|
+| `orders.csv` | Order transactions and revenue information |
+| `customers.csv` | Customer information |
+| `products.csv` | Product and category information |
+| `locations.csv` | Regional/location information |
+| `months.csv` | Monthly time information |
 
-Contains transaction-level order information.
+### Dataset Statistics
 
-Important fields:
+<table>
+<tr>
+<td align="center">
+<h3>14,164</h3>
+Orders
+</td>
 
-- `order_id`
-- `customer id`
-- `product_id`
-- `month_idx`
-- `quantity`
-- `unit_price`
-- `revenue`
-- `refunded`
+<td align="center">
+<h3>4,000</h3>
+Customer Records
+</td>
 
-### customers.csv
+<td align="center">
+<h3>35</h3>
+Products
+</td>
 
-Contains customer information such as customer ID and region.
+<td align="center">
+<h3>4</h3>
+Regions
+</td>
 
-### products.csv
+<td align="center">
+<h3>18</h3>
+Months
+</td>
+</tr>
+</table>
 
-Contains product information including:
+**Time Period:** April 2025 – September 2026
 
-- Product ID
-- Product name
-- Category
-- Base price
+**Product Categories:**
 
-### locations.csv
-
-Contains geographic/region information.
-
-### months.csv
-
-Contains the mapping between `month_idx` and the corresponding month label.
+- Apparel
+- Beauty
+- Books
+- Electronics
+- Home & Kitchen
+- Sports & Outdoors
+- Toys & Games
 
 ---
 
-## 4. Project Structure
+# 🧹 Data Cleaning & Validation
+
+Before performing analysis, the datasets were cleaned and validated.
+
+### Data Cleaning
+
+- Removed duplicate order records
+- Handled missing values
+- Validated positive quantities
+- Validated positive unit prices
+- Standardized refund values
+- Cleaned customer and product information
+- Removed invalid records
+
+### Revenue Validation
+
+Revenue was validated using:
 
 ```text
-ecommerce-sales-dashboard/
-│
-├── data/
-│   ├── orders.csv
-│   ├── customers.csv
-│   ├── products.csv
-│   ├── locations.csv
-│   └── months.csv
-│
-├── src/
-│   ├── cleaning.py
-│   ├── kpis.py
-│   ├── sales_analysis.py
-│   ├── customer_analysis.py
-│   └── product_analysis.py
-│
-├── app.py
-├── requirements.txt
-└── README.md
+Revenue = Quantity × Unit Price
