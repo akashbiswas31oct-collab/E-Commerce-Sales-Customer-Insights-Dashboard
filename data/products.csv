@@ -1,0 +1,36 @@
+product_id,product_name,category,base_price
+0,Classic Tee,Apparel,45
+1,Denim Jacket,Apparel,45
+2,Running Shoes,Apparel,45
+3,Wool Sweater,Apparel,45
+4,Rain Jacket,Apparel,45
+5,Wireless Earbuds,Electronics,85
+6,Smart Speaker,Electronics,85
+7,Laptop Stand,Electronics,85
+8,USB-C Hub,Electronics,85
+9,Action Camera,Electronics,85
+10,Stand Mixer,Home & Kitchen,60
+11,Cast Iron Pan,Home & Kitchen,60
+12,Air Purifier,Home & Kitchen,60
+13,Throw Blanket,Home & Kitchen,60
+14,Coffee Grinder,Home & Kitchen,60
+15,Vitamin C Serum,Beauty,28
+16,Facial Cleanser,Beauty,28
+17,Hair Dryer,Beauty,28
+18,Lip Set,Beauty,28
+19,Sunscreen SPF50,Beauty,28
+20,Yoga Mat,Sports & Outdoors,50
+21,Camping Tent,Sports & Outdoors,50
+22,Hydration Pack,Sports & Outdoors,50
+23,Resistance Bands,Sports & Outdoors,50
+24,Trail Shoes,Sports & Outdoors,50
+25,Board Game Set,Toys & Games,32
+26,Building Blocks,Toys & Games,32
+27,RC Car,Toys & Games,32
+28,Puzzle 1000pc,Toys & Games,32
+29,Plush Toy,Toys & Games,32
+30,Mystery Novel,Books,18
+31,Cookbook,Books,18
+32,Self-Help Guide,Books,18
+33,Kids Picture Book,Books,18
+34,Business Bestseller,Books,18
