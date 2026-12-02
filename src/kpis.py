@@ -49,13 +49,13 @@ def calculate_kpis(orders):
     # 4. Customer KPIs
     # ---------------------------------------------------------
 
-    total_customers = orders["customer id"].nunique()
+    total_customers = orders["customer_id"].nunique()
 
 
     # Count orders made by each customer
     customer_orders = (
         valid_orders
-        .groupby("customer id")
+        .groupby("customer_id")
         .size()
     )
 

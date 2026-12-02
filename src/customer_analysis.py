@@ -42,7 +42,7 @@ def customer_purchase_summary(orders, customers):
 
     customer_summary = (
         valid_orders
-        .groupby("customer id")
+        .groupby("customer_id")
         .agg(
             orders=("order_id", "nunique"),
             total_units=("quantity", "sum"),
@@ -73,14 +73,14 @@ def customer_purchase_summary(orders, customers):
     customer_columns = [
         column
         for column in customers.columns
-        if column != "customer id"
+        if column != "customer_id"
     ]
 
     customer_summary = customer_summary.merge(
         customers[
-            ["customer id"] + customer_columns
+            ["customer_id"] + customer_columns
         ],
-        on="customer id",
+        on="customer_id",
         how="left"
     )
 
@@ -306,7 +306,7 @@ if __name__ == "__main__":
         customer_summary
         .groupby("customer_segment")
         .agg(
-            customers=("customer id", "count"),
+            customers=("customer_id", "count"),
             revenue=("total_revenue", "sum"),
             orders=("orders", "sum")
         )
@@ -335,7 +335,7 @@ if __name__ == "__main__":
     print(
         top_customers[
             [
-                "customer id",
+                "customer_id",
                 "orders",
                 "total_units",
                 "total_revenue",

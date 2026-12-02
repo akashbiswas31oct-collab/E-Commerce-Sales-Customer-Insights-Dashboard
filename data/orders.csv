@@ -1,4 +1,4 @@
-order_id,customer id,product_id,month_idx,quantity,unit_price,revenue,refunded
+order_id,customer_id,product_id,month_idx,quantity,unit_price,revenue,refunded
 0,0,12,12,2,54.15,108.3,False
 1,0,32,12,1,14.51,14.51,False
 2,0,2,12,1,62.32,62.32,False

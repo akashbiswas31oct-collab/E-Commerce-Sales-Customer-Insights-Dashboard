@@ -77,7 +77,7 @@ def monthly_sales_analysis(orders, months):
 
     monthly_customers = (
         valid_orders
-        .groupby("month_idx")["customer id"]
+        .groupby("month_idx")["customer_id"]
         .nunique()
         .rename("customers")
     )

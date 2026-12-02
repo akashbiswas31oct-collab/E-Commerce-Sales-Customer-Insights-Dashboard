@@ -33,7 +33,7 @@ def clean_orders(orders):
     orders = orders.dropna(
         subset=[
             "order_id",
-            "customer id",
+            "customer_id",
             "product_id",
             "month_idx",
             "quantity",
@@ -109,12 +109,12 @@ def clean_customers(customers):
 
     # Remove duplicate customers
     customers = customers.drop_duplicates(
-        subset="customer id"
+        subset="customer_id"
     )
 
     # Remove customers without an ID
     customers = customers.dropna(
-        subset=["customer id"]
+        subset=["customer_id"]
     )
 
     # Clean text columns
@@ -216,6 +216,20 @@ def clean_months(months):
 # Clean All Data
 # ---------------------------------------------------------
 
+def normalize_columns(df):
+    df = df.copy()
+
+    df.columns = (
+        df.columns
+        .str.strip()
+        .str.lower()
+        .str.replace(r"\s+", "_", regex=True)
+    )
+
+    return df
+
+
+
 def clean_all_data():
 
     (
@@ -226,23 +240,19 @@ def clean_all_data():
         months
     ) = load_data()
 
+    # Normalize column names immediately after loading
+    orders = normalize_columns(orders)
+    customers = normalize_columns(customers)
+    products = normalize_columns(products)
+    locations = normalize_columns(locations)
+    months = normalize_columns(months)
+
+    # Clean data
     orders = clean_orders(orders)
-
-    customers = clean_customers(
-        customers
-    )
-
-    products = clean_products(
-        products
-    )
-
-    locations = clean_locations(
-        locations
-    )
-
-    months = clean_months(
-        months
-    )
+    customers = clean_customers(customers)
+    products = clean_products(products)
+    locations = clean_locations(locations)
+    months = clean_months(months)
 
     return (
         orders,

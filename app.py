@@ -72,7 +72,6 @@ orders, customers, products, locations, months = (
     load_project_data()
 )
 
-
 # =========================================================
 # SIDEBAR FILTERS
 # =========================================================
@@ -192,7 +191,8 @@ filtered_orders = filtered_orders.merge(
             "region"
         ]
     ],
-    on="customer_id",
+    left_on="customer_id",
+    right_on="customer_id",
     how="left"
 )
 
@@ -321,7 +321,7 @@ fig_revenue.update_layout(
 
 st.plotly_chart(
     fig_revenue,
-    use_container_width=True
+    width="stretch"
 )
 
 
@@ -343,7 +343,7 @@ with col1:
 
     st.plotly_chart(
         fig_orders,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -359,7 +359,7 @@ with col2:
 
     st.plotly_chart(
         fig_aov,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -408,7 +408,7 @@ with col1:
 
     st.plotly_chart(
         fig_category_revenue,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -426,7 +426,7 @@ with col2:
 
     st.plotly_chart(
         fig_category_units,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -455,7 +455,7 @@ fig_products = px.bar(
 
 st.plotly_chart(
     fig_products,
-    use_container_width=True
+    width="stretch"
 )
 
 
@@ -489,7 +489,7 @@ fig_refunds.update_layout(
 
 st.plotly_chart(
     fig_refunds,
-    use_container_width=True
+    width="stretch"
 )
 
 
@@ -581,7 +581,7 @@ with col1:
 
     st.plotly_chart(
         fig_segments,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -596,7 +596,7 @@ with col2:
 
     st.plotly_chart(
         fig_segment_revenue,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -625,7 +625,7 @@ st.dataframe(
             "customer_segment"
         ]
     ],
-    use_container_width=True,
+    width="stretch",
     hide_index=True
 )
 
@@ -638,7 +638,7 @@ with st.expander("🔍 View Filtered Order Data"):
 
     st.dataframe(
         filtered_orders,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
